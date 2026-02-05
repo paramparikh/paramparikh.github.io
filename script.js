@@ -1,3 +1,23 @@
+// Scroll progress bar
+const progress = document.querySelector(".progress");
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = `${scrolled}%`;
+});
+
+// Reveal-on-scroll
+const revealTargets = document.querySelectorAll(".section, .hero");
+revealTargets.forEach(el => el.classList.add("reveal"));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add("show");
+  });
+}, { threshold: 0.12 });
+
+revealTargets.forEach(el => io.observe(el));
+
 // --- Theme toggle ---
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeBtn");
@@ -127,3 +147,32 @@ projects.forEach(p => {
   card.addEventListener("click", () => card.classList.toggle("open"));
   cards.appendChild(card);
 });
+
+// Interactive globe (Globe.gl)
+const globeEl = document.getElementById("globe");
+if (globeEl && window.Globe) {
+  const g = Globe()(globeEl)
+    .backgroundColor("rgba(0,0,0,0)")
+    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-dark.jpg")
+    .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
+    .atmosphereColor("rgba(160,200,255,0.9)")
+    .atmosphereAltitude(0.18)
+    .showGraticules(true);
+
+  // Start view
+  g.pointOfView({ lat: 20, lng: -10, altitude: 2.4 });
+
+  // Subtle auto-rotate
+  const controls = g.controls();
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.8;
+  controls.enableZoom = false;
+
+  // Resize handling
+  function resize() {
+    const size = globeEl.getBoundingClientRect();
+    g.width([size.width]).height([size.height]);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+}

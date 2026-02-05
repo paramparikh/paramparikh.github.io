@@ -8,6 +8,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="progress"></div>
+  <div id="globeWrap" aria-hidden="true">
+    <div id="globe"></div>
+    <div class="glow"></div>
+    <div class="vignette"></div>
+  </div>
   <header class="nav">
     <a class="brand" href="#top">Param Parikh</a>
     <nav class="links">
@@ -22,11 +28,10 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-inner">
+       <div class="hero-inner">
+        <p class="eyebrow">Data Scientist • Analytics • Automation</p>
         <h1>Data Science × Analytics × Business Impact</h1>
-        <p class="sub">
-          M.S. Data Science + real-world pricing, dashboards, and automation.
-        </p>
+        <p class="sub">M.S. Data Science + real-world pricing, dashboards, and automation.</p>
 
         <div class="kpis">
           <div class="kpi"><div class="kpiNum" data-count="800">0</div><div class="kpiLbl">Client onboardings</div></div>
@@ -34,7 +39,7 @@
           <div class="kpi"><div class="kpiNum" data-count="2">0</div><div class="kpiLbl">$M public-sector awards</div></div>
         </div>
 
-        <div class="cta">
+         <div class="cta">
           <a class="btn" href="#projects">View Projects</a>
           <a class="btn ghost" href="#contact">Contact</a>
         </div>
@@ -99,6 +104,9 @@
   <footer class="footer">
     <span>© <span id="year"></span> Param Parikh</span>
   </footer>
+
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
 
   <script src="script.js"></script>
 </body>
