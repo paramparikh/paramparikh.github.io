@@ -1,112 +1,405 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Param Parikh | Data Science & Analytics</title>
-  <meta name="description" content="Data Science, Analytics, Automation, and Business Impact — portfolio of Param Parikh." />
+  <title>Param Parikh | Contracts • Pricing • Analytics • Data Science</title>
+  <meta name="description" content="Param Parikh — Contracts, Procurement, Pricing & Analytics with Data Science rigor. Portfolio + impact + contact." />
+  <meta name="color-scheme" content="dark light"/>
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="progress"></div>
-  <div id="globeWrap" aria-hidden="true">
-    <div id="globe"></div>
-    <div class="glow"></div>
-    <div class="vignette"></div>
-  </div>
-  <header class="nav">
-    <a class="brand" href="#top">Param Parikh</a>
-    <nav class="links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button id="themeBtn" class="btn small" aria-label="Toggle theme">🌙</button>
-  </header>
+  <!-- Scroll progress bar -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Animated background (deal-flow / analytics vibe) -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Floating hover menu (Neuralume-inspired) -->
+  <aside class="float-menu" aria-label="Quick navigation">
+    <div class="float-pill" id="floatPill">
+      <a class="pill-item" href="#top" data-label="Top" aria-label="Top">
+        <span class="dot"></span><span class="txt">Top</span>
+      </a>
+      <a class="pill-item" href="#focus" data-label="Focus" aria-label="Focus">
+        <span class="dot"></span><span class="txt">Focus</span>
+      </a>
+      <a class="pill-item" href="#impact" data-label="Impact" aria-label="Impact">
+        <span class="dot"></span><span class="txt">Impact</span>
+      </a>
+      <a class="pill-item" href="#case-studies" data-label="Case Studies" aria-label="Case Studies">
+        <span class="dot"></span><span class="txt">Case Studies</span>
+      </a>
+      <a class="pill-item" href="#skills" data-label="Skills" aria-label="Skills">
+        <span class="dot"></span><span class="txt">Skills</span>
+      </a>
+      <a class="pill-item" href="#contact" data-label="Contact" aria-label="Contact">
+        <span class="dot"></span><span class="txt">Contact</span>
+      </a>
+
+      <div class="pill-actions">
+        <button class="icon-btn magnetic" id="themeBtn" type="button" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <a class="icon-btn magnetic" href="/assets/resume.pdf" download aria-label="Download resume">
+          ⬇️
+        </a>
+      </div>
+    </div>
+  </aside>
 
   <main id="top">
-    <section class="hero">
-       <div class="hero-inner">
-        <p class="eyebrow">Data Scientist • Analytics • Automation</p>
-        <h1>Data Science × Analytics × Business Impact</h1>
-        <p class="sub">M.S. Data Science + real-world pricing, dashboards, and automation.</p>
+    <!-- HERO / Scene 1 -->
+    <section class="scene hero reveal" data-scene="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Contracts • Procurement • Pricing • Analytics • Data Science</p>
 
-        <div class="kpis">
-          <div class="kpi"><div class="kpiNum" data-count="800">0</div><div class="kpiLbl">Client onboardings</div></div>
-          <div class="kpi"><div class="kpiNum" data-count="10">0</div><div class="kpiLbl">$M agreements supported</div></div>
-          <div class="kpi"><div class="kpiNum" data-count="2">0</div><div class="kpiLbl">$M public-sector awards</div></div>
+          <h1 class="hero-title">
+            I turn messy business operations into
+            <span class="grad">clear decisions</span>
+            and <span class="grad2">measurable impact</span>.
+          </h1>
+
+          <p class="hero-sub">
+            Equal parts business operator and data scientist: pricing & margin analysis, contract/procurement workflows,
+            dashboards, automation, and forecasting — built to move outcomes, not just metrics.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary magnetic" href="#case-studies">Explore Case Studies</a>
+            <a class="btn ghost magnetic" href="/assets/resume.pdf" download>Download Resume</a>
+            <a class="btn subtle magnetic" href="#contact">Contact</a>
+          </div>
+
+          <div class="hero-mini">
+            <div class="mini-card">
+              <div class="mini-top">
+                <span class="mini-kpi" data-count="800">0</span>
+                <span class="mini-label">Client onboardings supported</span>
+              </div>
+              <canvas class="spark" data-spark="onboardings"></canvas>
+            </div>
+
+            <div class="mini-card">
+              <div class="mini-top">
+                <span class="mini-kpi" data-count="10">0</span>
+                <span class="mini-label">$M agreements supported</span>
+              </div>
+              <canvas class="spark" data-spark="agreements"></canvas>
+            </div>
+
+            <div class="mini-card">
+              <div class="mini-top">
+                <span class="mini-kpi" data-count="2">0</span>
+                <span class="mini-label">$M public-sector awards</span>
+              </div>
+              <canvas class="spark" data-spark="awards"></canvas>
+            </div>
+          </div>
+
+          <p class="fineprint">
+            Tip: scroll slowly — the site is built as “scenes” with snap + reveal.
+          </p>
         </div>
 
-         <div class="cta">
-          <a class="btn" href="#projects">View Projects</a>
-          <a class="btn ghost" href="#contact">Contact</a>
+        <div class="hero-panel">
+          <div class="glass">
+            <div class="glass-head">
+              <span class="badge">Live</span>
+              <span class="muted">Deal-flow & decision system</span>
+            </div>
+
+            <div class="glass-body">
+              <div class="flow">
+                <div class="node">Contracts</div>
+                <div class="arrow">→</div>
+                <div class="node">Procurement</div>
+                <div class="arrow">→</div>
+                <div class="node">Pricing</div>
+                <div class="arrow">→</div>
+                <div class="node">Analytics</div>
+                <div class="arrow">→</div>
+                <div class="node">Decision</div>
+              </div>
+
+              <div class="grid2">
+                <div class="stat">
+                  <div class="stat-title">What I build</div>
+                  <div class="stat-body">
+                    dashboards • automation • forecasting • deal economics
+                  </div>
+                </div>
+                <div class="stat">
+                  <div class="stat-title">How I work</div>
+                  <div class="stat-body">
+                    practical, cross-functional, outcome-first
+                  </div>
+                </div>
+              </div>
+
+              <div class="chips">
+                <span class="chip">Python</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">SQL</span>
+                <span class="chip">Forecasting</span>
+                <span class="chip">Pricing</span>
+                <span class="chip">RFPs</span>
+                <span class="chip">Automation</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>
-        I build practical analytics and automation that improves decisions and operations —
-        from pricing models and dashboards to workflow automation with Python/BI.
-      </p>
-      <ul class="bullets">
-        <li>Pricing + deal modeling, margin analysis, forecasting</li>
-        <li>Dashboards and reporting for leadership decisions</li>
-        <li>Automation with Python/JavaScript to reduce manual work</li>
-      </ul>
-    </section>
-
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <div class="filters" id="skillFilters"></div>
-      <div class="chips" id="skillChips"></div>
-    </section>
-
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-      <div class="timeline">
-        <div class="titem">
-          <div class="trole">AllShifts — Manager, Contracts & Pricing Analysis</div>
-          <div class="tmeta">2023–Present</div>
-          <ul>
-            <li>Pricing & analytics: modeled deal economics, built dashboards, automated workflows.</li>
-            <li>Public-sector RFPs and cross-functional execution.</li>
-          </ul>
+    <!-- Scene 2: Focus (balanced DS + current work) -->
+    <section id="focus" class="scene reveal" data-scene="focus">
+      <div class="container">
+        <div class="section-head">
+          <h2>Two pillars — equal weight</h2>
+          <p class="muted">
+            I’m strongest where business execution meets data science rigor.
+          </p>
         </div>
-        <div class="titem">
-          <div class="trole">Sharekhan by BNP Paribas — Research Analyst Intern</div>
-          <div class="tmeta">2022</div>
-          <ul>
-            <li>Built financial models and valuation analyses (DCF, comps).</li>
-          </ul>
+
+        <div class="split">
+          <article class="card lift">
+            <h3>Contracts / Procurement / Pricing (Operator)</h3>
+            <p class="muted">
+              I design pricing logic, model deal economics, and create systems for contract and procurement workflows.
+              The goal: faster cycles, cleaner approvals, better margins.
+            </p>
+            <ul class="list">
+              <li>Pricing & margin analysis</li>
+              <li>Deal structuring & approvals</li>
+              <li>RFP + public sector readiness</li>
+              <li>Dashboards for leadership decisions</li>
+            </ul>
+          </article>
+
+          <article class="card lift">
+            <h3>Data Science (Builder)</h3>
+            <p class="muted">
+              I apply DS where it creates real leverage: forecasting, optimization, anomaly detection,
+              and automation that eliminates repetitive manual work.
+            </p>
+            <ul class="list">
+              <li>Forecasting & inventory planning</li>
+              <li>Statistical analysis & experimentation</li>
+              <li>ML pipelines (when justified)</li>
+              <li>Automation & reproducible reporting</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <p class="muted">Click a card to expand details.</p>
-      <div class="cards" id="projectCards"></div>
-    </section>
+    <!-- Scene 3: Impact -->
+    <section id="impact" class="scene reveal" data-scene="impact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Impact, not vibes</h2>
+          <p class="muted">A few measurable outcomes + what they represent.</p>
+        </div>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <div class="contact">
-        <a class="btn" href="mailto:param.parikh745@gmail.com">Email</a>
-        <a class="btn ghost" href="https://linkedin.com/in/paramparikh" target="_blank" rel="noreferrer">LinkedIn</a>
+        <div class="grid3">
+          <div class="card lift">
+            <h3>Decision-ready dashboards</h3>
+            <p class="muted">Clean KPI logic, drill-down views, and narrative for leadership.</p>
+            <div class="pill-row">
+              <span class="pill">Power BI</span><span class="pill">Modeling</span><span class="pill">Storytelling</span>
+            </div>
+          </div>
+          <div class="card lift">
+            <h3>Automation that sticks</h3>
+            <p class="muted">Replace manual workflows with scripts, templates, and guardrails.</p>
+            <div class="pill-row">
+              <span class="pill">Python</span><span class="pill">APIs</span><span class="pill">Ops</span>
+            </div>
+          </div>
+          <div class="card lift">
+            <h3>Forecasting frameworks</h3>
+            <p class="muted">Inventory and demand planning systems that improve confidence + speed.</p>
+            <div class="pill-row">
+              <span class="pill">Time Series</span><span class="pill">Safety Stock</span><span class="pill">ROP</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <!-- Scene 4: Case Studies Slider (design-first, content later) -->
+    <section id="case-studies" class="scene reveal" data-scene="case">
+      <div class="container">
+        <div class="section-head">
+          <h2>Case studies</h2>
+          <p class="muted">Design-first slider now. We’ll replace placeholders with your real projects next.</p>
+        </div>
+
+        <div class="slider">
+          <button class="slider-btn magnetic" id="prev" aria-label="Previous">←</button>
+
+          <div class="track" id="track" tabindex="0" aria-label="Case study slider">
+            <article class="slide">
+              <div class="slide-top">
+                <span class="tag">Contracts & Pricing</span>
+                <span class="tag ghost">Dashboards</span>
+              </div>
+              <h3>Deal Economics & Pricing Playbook</h3>
+              <p class="muted">
+                Modeling pricing, margin, and approval logic into a repeatable system that scales.
+              </p>
+              <ul class="mini-list">
+                <li>Pricing model + guardrails</li>
+                <li>Margin scenarios</li>
+                <li>Approval workflow</li>
+              </ul>
+            </article>
+
+            <article class="slide">
+              <div class="slide-top">
+                <span class="tag">Data Science</span>
+                <span class="tag ghost">Forecasting</span>
+              </div>
+              <h3>Forecasting & Inventory Framework</h3>
+              <p class="muted">
+                A practical demand/inventory planning approach with reorder point and safety stock logic.
+              </p>
+              <ul class="mini-list">
+                <li>Time-series baseline</li>
+                <li>ROP + safety stock</li>
+                <li>Operational reporting</li>
+              </ul>
+            </article>
+
+            <article class="slide">
+              <div class="slide-top">
+                <span class="tag">Procurement</span>
+                <span class="tag ghost">Ops</span>
+              </div>
+              <h3>RFP + Public Sector Readiness</h3>
+              <p class="muted">
+                Templates, compliance checklists, and analytics to improve win-rate and response time.
+              </p>
+              <ul class="mini-list">
+                <li>Reusable response library</li>
+                <li>Risk & compliance checks</li>
+                <li>Tracking + pipeline</li>
+              </ul>
+            </article>
+          </div>
+
+          <button class="slider-btn magnetic" id="next" aria-label="Next">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Skills -->
+    <section id="skills" class="scene reveal" data-scene="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Skills & tools</h2>
+          <p class="muted">Filterable, clean, and built for readability.</p>
+        </div>
+
+        <div class="filters" id="skillFilters"></div>
+        <div class="chips big" id="skillChips"></div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Contact -->
+    <section id="contact" class="scene reveal" data-scene="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p class="muted">Send a message. (This uses a form endpoint — see note below.)</p>
+        </div>
+
+        <div class="contact-grid">
+          <form class="card lift form" id="contactForm"
+                method="POST"
+                action="https://formspree.io/f/REPLACE_ME">
+            <!--
+              IMPORTANT:
+              To make this form email you automatically, use Formspree:
+
+              1) Go to https://formspree.io
+              2) Create a form and get your endpoint like: https://formspree.io/f/abcdwxyz
+              3) Replace the action URL above (REPLACE_ME) with your real endpoint
+              4) Done. Submissions will email you.
+
+              If you do NOT want Formspree, the button "Email Instead" below will open a mail draft.
+            -->
+
+            <div class="row">
+              <label>
+                Name
+                <input name="name" required placeholder="Your name" />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" required placeholder="you@example.com" />
+              </label>
+            </div>
+
+            <label>
+              Subject
+              <input name="subject" required placeholder="What’s this about?" />
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" required rows="6" placeholder="Write your message..."></textarea>
+            </label>
+
+            <input type="hidden" name="_subject" value="New message from paramparikh.github.io" />
+
+            <div class="form-actions">
+              <button class="btn primary magnetic" type="submit">Send</button>
+              <button class="btn ghost magnetic" type="button" id="mailtoBtn">Email Instead</button>
+              <a class="btn subtle magnetic" href="/assets/resume.pdf" download>Download Resume</a>
+            </div>
+
+            <p class="muted tiny" id="formStatus"></p>
+          </form>
+
+          <div class="card lift">
+            <h3>Quick links</h3>
+            <p class="muted">Pick the fastest path.</p>
+            <div class="quick">
+              <a class="btn ghost magnetic" href="mailto:param.parikh745@gmail.com">Email</a>
+              <a class="btn ghost magnetic" href="https://linkedin.com/in/paramparikh" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="btn ghost magnetic" href="https://github.com/paramparikh" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <h4 class="muted">Site controls</h4>
+            <div class="quick">
+              <button class="btn subtle magnetic" type="button" id="scrollTopBtn">Scroll to top</button>
+              <button class="btn subtle magnetic" type="button" id="snapToggleBtn">Toggle snap</button>
+            </div>
+
+            <p class="muted tiny">
+              If you see “Formspree endpoint not set”, we’ll fix it in 2 minutes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container foot">
+        <span class="muted">© <span id="year"></span> Param Parikh</span>
+        <span class="muted">Built with HTML/CSS/JS • Hosted on GitHub Pages</span>
+      </div>
+    </footer>
   </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> Param Parikh</span>
-  </footer>
-
-  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/globe.gl"></script>
 
   <script src="script.js"></script>
 </body>
