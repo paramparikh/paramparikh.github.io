@@ -1,18 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Param Parikh</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Param Parikh | Data Science & Analytics</title>
+  <meta name="description" content="Data Science, Analytics, Automation, and Business Impact — portfolio of Param Parikh." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="nav">
+    <a class="brand" href="#top">Param Parikh</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="themeBtn" class="btn small" aria-label="Toggle theme">🌙</button>
+  </header>
 
-  <h1>Welcome to my website 👋</h1>
-  <p>This site is hosted free using GitHub Pages.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Data Science × Analytics × Business Impact</h1>
+        <p class="sub">
+          M.S. Data Science + real-world pricing, dashboards, and automation.
+        </p>
 
-  <button id="btn">Click me</button>
-  <p id="msg"></p>
+        <div class="kpis">
+          <div class="kpi"><div class="kpiNum" data-count="800">0</div><div class="kpiLbl">Client onboardings</div></div>
+          <div class="kpi"><div class="kpiNum" data-count="10">0</div><div class="kpiLbl">$M agreements supported</div></div>
+          <div class="kpi"><div class="kpiNum" data-count="2">0</div><div class="kpiLbl">$M public-sector awards</div></div>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        I build practical analytics and automation that improves decisions and operations —
+        from pricing models and dashboards to workflow automation with Python/BI.
+      </p>
+      <ul class="bullets">
+        <li>Pricing + deal modeling, margin analysis, forecasting</li>
+        <li>Dashboards and reporting for leadership decisions</li>
+        <li>Automation with Python/JavaScript to reduce manual work</li>
+      </ul>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="filters" id="skillFilters"></div>
+      <div class="chips" id="skillChips"></div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="titem">
+          <div class="trole">AllShifts — Manager, Contracts & Pricing Analysis</div>
+          <div class="tmeta">2023–Present</div>
+          <ul>
+            <li>Pricing & analytics: modeled deal economics, built dashboards, automated workflows.</li>
+            <li>Public-sector RFPs and cross-functional execution.</li>
+          </ul>
+        </div>
+        <div class="titem">
+          <div class="trole">Sharekhan by BNP Paribas — Research Analyst Intern</div>
+          <div class="tmeta">2022</div>
+          <ul>
+            <li>Built financial models and valuation analyses (DCF, comps).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <p class="muted">Click a card to expand details.</p>
+      <div class="cards" id="projectCards"></div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="contact">
+        <a class="btn" href="mailto:param.parikh745@gmail.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/paramparikh" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Param Parikh</span>
+  </footer>
 
   <script src="script.js"></script>
 </body>
